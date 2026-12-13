@@ -1,3 +1,4 @@
+*,*::before,*::after{box-sizing:border-box}
 /* Adyton Sacrarium — shared vault treatment for every training.
    Renaissance Dark: #050505 / #F5F2EA / #B11226 / #B99A5B, Cormorant + Inter. */
 :root{--vault-bg:#050505;--vault-bone:#F5F2EA;--vault-crimson:#B11226;--vault-gold:#B99A5B}
@@ -23,3 +24,120 @@ body{background-color:var(--vault-bg)!important;
 .vault-footer b{color:var(--vault-gold);letter-spacing:.26em;text-transform:uppercase}
 .vault-footer a{color:var(--vault-bone)}
 @media(max-width:640px){body{background-attachment:scroll,scroll}.vault-banner{padding:14px 10px 0}.vault-setup{margin:14px 12px 4px;padding:18px}}
+
+/* ===== Training platform: account, gating, progress, course (Team B) ===== */
+html{overflow-x:hidden}
+.t-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 20px;
+  font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.04em;cursor:pointer;
+  border:1px solid rgba(185,154,91,.55);background:rgba(5,5,5,.85);color:#F5F2EA;text-decoration:none;border-radius:2px}
+.t-btn:hover{border-color:#B11226;color:#fff}
+.t-btn-gold{background:#B11226;border-color:#B11226;color:#fff}
+.t-btn-gold:hover{background:#d1162c;border-color:#d1162c}
+.t-btn-ghost{background:transparent}
+.t-btn-block{width:100%}
+.t-btn[disabled]{opacity:.6;cursor:wait}
+.t-kicker{color:#B99A5B;letter-spacing:.26em;text-transform:uppercase;font-size:11px;font-weight:700;margin:0 0 8px}
+.t-dim{color:#b7b0a0;font-weight:400}
+.t-account-bar{max-width:1080px;margin:18px auto 0;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;
+  align-items:center;justify-content:center;text-align:center;background:rgba(8,6,6,.9);
+  border:1px solid rgba(185,154,91,.4);font-family:Inter,system-ui,sans-serif;color:#e8e1d2;font-size:14px}
+.t-whoami{line-height:1.5}
+.t-cta{max-width:900px;margin:22px auto;padding:26px 24px;text-align:center;background:rgba(8,6,6,.92);
+  border:1px solid rgba(177,18,38,.55);color:#e8e1d2;font-family:Inter,system-ui,sans-serif;line-height:1.7}
+.t-cta h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:6px 0 8px;color:#F5F2EA}
+.t-cta h2 em{color:#e11d33}
+.t-cta p{max-width:680px;margin:8px auto;color:#d8d2c4}
+.t-cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.t-free{display:inline-block;border:1px solid #B99A5B;color:#B99A5B;padding:6px 14px;letter-spacing:.2em;
+  text-transform:uppercase;font-size:11px;font-weight:700}
+.t-progress{height:10px;background:#1c1712;border:1px solid rgba(185,154,91,.45);margin:8px 0 4px}
+.t-progress>span{display:block;height:100%;background:linear-gradient(90deg,#B11226,#B99A5B);transition:width .4s ease}
+.t-progress-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#e8e1d2}
+.t-summary{margin-top:16px;text-align:left}
+.t-mode-note{font-size:12px;color:#9a937f;margin-top:14px}
+.t-pending{position:sticky;top:0;z-index:90;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;
+  padding:12px 16px;background:#16070a;border-bottom:1px solid #B11226;color:#F5F2EA;
+  font-family:Inter,system-ui,sans-serif;font-size:15px;text-align:center}
+.t-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:200;max-width:min(92vw,560px);
+  background:#12090b;border:1px solid #B99A5B;color:#F5F2EA;padding:14px 20px;font-family:Inter,system-ui,sans-serif;
+  font-size:15px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+  box-shadow:0 18px 50px rgba(0,0,0,.7);text-align:center}
+.t-toast.show{opacity:1;transform:translate(-50%,0)}
+body.t-modal-open{overflow:hidden}
+.t-modal-backdrop{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px}
+.t-modal-backdrop[hidden]{display:none}
+.t-modal{position:relative;width:min(480px,100%);max-height:92vh;overflow:auto;background:#0b0809;
+  border:1px solid rgba(185,154,91,.6);box-shadow:0 30px 80px rgba(0,0,0,.85);padding:32px 28px;
+  font-family:Inter,system-ui,sans-serif;color:#F5F2EA}
+.t-modal h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;line-height:1.05;margin:4px 0 10px}
+.t-modal-sub{color:#d8d2c4;line-height:1.65;font-size:15px}
+.t-modal-x{position:absolute;top:6px;right:6px;width:44px;height:44px;background:none;border:0;color:#B99A5B;
+  font-size:28px;cursor:pointer;line-height:1}
+.t-form{display:grid;gap:14px;margin-top:18px}
+.t-field{display:grid;gap:6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B99A5B}
+.t-field input,.t-field textarea{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;background:#050505;
+  border:1px solid rgba(185,154,91,.5);color:#F5F2EA;font-family:Inter,system-ui,sans-serif;font-size:16px;
+  text-transform:none;letter-spacing:0;font-weight:400;border-radius:2px}
+.t-field input:focus,.t-field textarea:focus{outline:2px solid #B11226;outline-offset:1px;border-color:#B11226}
+.t-form-err{color:#ff5a68;font-size:14px;margin:0}
+.t-linklike{background:none;border:0;color:#B99A5B;font:inherit;font-size:14px;min-height:44px;cursor:pointer;text-decoration:underline}
+.t-fineprint{font-size:12px;color:#9a937f;line-height:1.6;margin-top:16px}
+/* Course pages */
+.t-course{max-width:920px;margin:0 auto;padding:10px 20px 70px;font-family:Inter,system-ui,sans-serif;color:#F5F2EA}
+.t-course-hero{text-align:center;padding:26px 0 8px}
+.t-course-hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(42px,8vw,72px);line-height:1;margin:10px 0}
+.t-course-hero h1 em{color:#e11d33}
+.t-course-hero .lede{color:#e0dacb;line-height:1.75;max-width:720px;margin:0 auto}
+.t-course-tools{border:1px solid rgba(185,154,91,.45);background:rgba(8,6,6,.92);padding:20px;margin:24px 0}
+.t-course-tools .t-cta-row{justify-content:flex-start}
+.t-module{margin:38px 0 6px}
+.t-module>h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,5.5vw,46px);line-height:1.05;margin:6px 0 8px}
+.t-module-intro{color:#d8d2c4;line-height:1.7;max-width:760px}
+.t-lesson{border:1px solid #3a2a2e;background:rgba(11,8,9,.95);margin:14px 0;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.t-lesson>summary{cursor:pointer;list-style:none;padding:18px 20px;min-height:44px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.t-lesson>summary::-webkit-details-marker{display:none}
+.t-lesson>summary .t-lesson-no{color:#B99A5B;font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase;white-space:nowrap}
+.t-lesson>summary .t-lesson-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1.1;flex:1 1 220px}
+.t-lesson>summary .t-chevron{color:#B11226;font-weight:800}
+.t-lesson[open]>summary{border-bottom:1px solid rgba(185,154,91,.3)}
+.t-lesson.t-done{border-color:rgba(185,154,91,.65)}
+.t-done-badge{color:#0b0809;background:#B99A5B;font-size:11px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;padding:4px 10px}
+.t-lesson-body{padding:20px}
+.t-lesson-body h3{color:#B99A5B;letter-spacing:.2em;text-transform:uppercase;font-size:12px;margin:24px 0 8px}
+.t-lesson-body h3:first-child{margin-top:0}
+.t-lesson-body p,.t-lesson-body li{color:#e0dacb;line-height:1.7;font-size:15.5px}
+.t-lesson-body ul{padding-left:20px}
+.t-objective{border-left:3px solid #B11226;background:rgba(177,18,38,.1);padding:12px 16px}
+.t-objective p{margin:0}
+.t-worksheet{display:grid;gap:14px;margin-top:6px}
+.t-worksheet .t-field{text-transform:none;letter-spacing:0;font-size:14px;color:#F5F2EA;font-weight:600}
+.t-worksheet .t-field small{color:#b7b0a0;font-weight:400;line-height:1.5}
+.t-worksheet textarea{min-height:56px;resize:vertical;line-height:1.55}
+.t-saved-note{font-size:12px;color:#B99A5B;min-height:16px}
+.t-packet{white-space:pre-wrap;word-break:break-word;background:#070505;border:1px solid rgba(185,154,91,.45);
+  padding:16px;font-size:13.5px;line-height:1.65;color:#e8e1d2;max-height:420px;overflow:auto}
+.t-lesson-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.t-checkpoint{display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(185,154,91,.45);
+  background:rgba(185,154,91,.07);padding:16px;margin-top:24px;cursor:pointer;min-height:44px}
+.t-checkpoint input{width:26px;height:26px;flex:0 0 auto;accent-color:#B11226;margin-top:2px}
+.t-checkpoint span{color:#e8e1d2;line-height:1.6;font-size:15px}
+.t-checkpoint b{color:#B99A5B;letter-spacing:.14em;text-transform:uppercase;font-size:12px;display:block;margin-bottom:4px}
+.t-capstone{border:1px solid rgba(177,18,38,.55);background:rgba(8,6,6,.94);padding:24px;margin:36px 0}
+.t-capstone h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;margin:6px 0 10px}
+.t-capstone li{color:#e0dacb;line-height:1.65;margin:6px 0}
+.t-module-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.t-module-nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:1px solid rgba(185,154,91,.45);
+  color:#e8e1d2;text-decoration:none;font-size:13px;font-weight:600;background:rgba(5,5,5,.8)}
+.t-module-nav a:hover{border-color:#B11226;color:#fff}
+@media(max-width:640px){
+  .t-account-bar{margin:14px 12px 0}
+  .t-cta{margin:18px 12px;padding:22px 16px}
+  .t-course{padding:6px 12px 56px}
+  .t-lesson-body{padding:16px 14px}
+  .t-lesson>summary{padding:16px 14px}
+  .t-btn{width:100%}
+  .t-account-bar .t-btn,.t-pending .t-btn{width:auto;flex:1 1 140px}
+  .t-lesson-actions .t-btn{flex:1 1 100%}
+  .t-modal{padding:26px 18px}
+}

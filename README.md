@@ -31,3 +31,17 @@ strategy, playbook, and the cluster prompt, with parallel agents grading each ot
 ## DNS (GoDaddy)
 CNAME `training` -> `globalmarketingadvocates.github.io`
 Do not touch the apex domain (live main site).
+
+## Free model, courses, downloads (Dec 13, 2026)
+- These trainings are **free and publicly available, always** — no pricing, no paid gate.
+  Paid trainings later are a separate recorded product; this hub stays free.
+- Each training: `index.html` = one-page summary, `course.html` = full course
+  (viral 9 modules/35 lessons, app arbitrage 9 modules/25 lessons) with worksheets,
+  send-to-your-AI packets, export, and progress checkpoints.
+- Downloads are editable/fillable PDFs. The only gate is creating a free account
+  (name + email) before downloading. PDFs ship as `downloads/<slug>.pdf.b64.txt`
+  (base64 text; the site decodes to a real `.pdf` in the browser) because the
+  GitHub push path is text-only. Regenerate after rebuilding a PDF:
+  `base64 -w 76 downloads/<slug>.pdf > downloads/<slug>.pdf.b64.txt`
+- Accounts/progress/worksheets: Supabase (see `supabase/migrations/`; fill
+  `assets/config.js` after provisioning — empty config = local browser mode).

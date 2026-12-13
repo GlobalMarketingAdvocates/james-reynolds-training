@@ -52,7 +52,7 @@ footer{padding:48px 0 60px;text-align:center}footer .mono{margin:0 auto 14px}
 <link rel="stylesheet" href="../assets/vault.css">
 <style id="vault-page-overrides">.hero{background:linear-gradient(180deg,rgba(10,5,6,.55),rgba(5,5,5,.92))!important}main .act,main section{background:transparent}</style>
 </head>
-<body>
+<body data-training="app-arbitrage">
 <!-- vault:start -->
 <header class="vault-banner">
 <p class="vault-line">Part of the knowledge within the <b>Adyton Sacrarium</b></p>
@@ -61,7 +61,21 @@ footer{padding:48px 0 60px;text-align:center}footer .mono{margin:0 auto 14px}
 <div class="vault-setup"><div class="k">Adyton Sacrarium · Your Friend James Reynolds</div>
 <h2>App Arbitrage: <em>Set Up the Cluster Once</em></h2><p>Same vault, same operating system: set up your app-arbitrage cluster once with the prompts in this training, and it runs the hunt on its own — watching for proven apps to die, scoring the opening, and executing the replacement playbook while you direct.</p></div>
 </header>
-<!-- vault:end --><header class="topbar"><div class="topbar-in"><div class="mono">J</div><div class="brand">JAMES REYNOLDS<small>YOUR FRIEND • AI TRAININGS</small></div><nav class="nav"><a href="#acts">Acts</a><a href="#cases">Cases</a><a href="#prompts">Prompts</a><a href="#sprint">14-Day Sprint</a><a href="#qa">Q&amp;A</a></nav></div></header>
+<!-- vault:end -->
+<!-- training-cta:start -->
+<div data-account-bar class="t-account-bar"></div>
+<section class="t-cta">
+<span class="t-free">Free Forever · No Card · No Catch</span>
+<h2>Download the <em>fillable PDF</em> — free</h2>
+<p>This training is free and always will be. Create a free account with your name and email to download the fillable PDF, then fill it in, save it, and send the saved file to your AI. The full course below walks you through every step, lesson by lesson, with worksheets that save as you go.</p>
+<div class="t-cta-row">
+<button type="button" class="t-btn t-btn-gold" data-download="app-arbitrage">Download fillable PDF</button>
+<a class="t-btn" href="course.html">Start the full course (25 lessons)</a>
+</div>
+<div class="t-summary" data-progress-summary="app-arbitrage" data-total="25" hidden></div>
+<p class="t-mode-note" data-mode-note></p>
+</section>
+<!-- training-cta:end --><header class="topbar"><div class="topbar-in"><div class="mono">J</div><div class="brand">JAMES REYNOLDS<small>YOUR FRIEND • AI TRAININGS</small></div><nav class="nav"><a href="#acts">Acts</a><a href="#cases">Cases</a><a href="#prompts">Prompts</a><a href="#sprint">14-Day Sprint</a><a href="#qa">Q&amp;A</a></nav></div></header>
 
 <div class="hero"><div class="wrap">
 <div class="eyebrow">Adyton Sacrarium · Your Friend James Reynolds Presents</div>
@@ -318,5 +332,10 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
 <footer class="vault-footer"><b>Adyton Sacrarium</b><br>Part of the knowledge within the Adyton Sacrarium<br>
 Your Friend James Reynolds · <a href="../">All Trainings</a> · <a href="https://yourfriendjamesreynolds.com">yourfriendjamesreynolds.com</a></footer>
 <!-- vault-footer:end -->
+<!-- training-scripts:start -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/config.js"></script>
+<script src="../assets/training.js"></script>
+<!-- training-scripts:end -->
 </body>
 </html>
