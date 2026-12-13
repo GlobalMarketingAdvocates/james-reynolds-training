@@ -2,7 +2,8 @@
 //
 // Load order: this file BEFORE any script that creates the Supabase client.
 //
-// Wired Dec 13, 2026 to the dedicated training Supabase project
+// Wired Dec 13, 2026 (redeploy after Pages deploy timeout) to the
+// dedicated training Supabase project
 // (james-reynolds-training, James's new account). Accounts, lead capture,
 // progress, and worksheets sync there. If these values are ever emptied,
 // the site falls back to LOCAL MODE: trainings readable, progress and
