@@ -77,7 +77,9 @@
       mode = "supabase";
       var session = res && res.data && res.data.session;
       if (session && session.user) { user = userFromSupabase(session.user); afterLogin(); }
-      else if (localAccount()) { user = localAccount(); mode = "local"; }
+      // Backend configured: a stale local-mode account is NOT a real
+      // account — never let it bypass lead capture. Progress/worksheets
+      // in localStorage are kept and sync after real sign-in.
       sb.auth.onAuthStateChange(function (_evt, session2) {
         if (session2 && session2.user) { mode = "supabase"; user = userFromSupabase(session2.user); afterLogin(); emit(); maybePendingBanner(); }
       });
@@ -248,7 +250,7 @@
       '<button type="button" class="t-linklike" data-toggle-login>I already have an account — log me in</button>' +
       '</form>' +
       '<form class="t-form t-otp" hidden novalidate>' +
-      '<p class="t-modal-sub">Check your email — click the sign-in link, or enter the code from that email here:</p>' +
+      '<p class="t-modal-sub">Check your email and click the sign-in link — it brings you right back here and your download will be ready. If your email also shows a 6-digit code, you can enter it here instead:</p>' +
       '<label class="t-field"><span>Sign-in code</span><input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="123456"></label>' +
       '<p class="t-form-err" role="alert" hidden></p>' +
       '<button type="submit" class="t-btn t-btn-gold t-btn-block">Verify code &amp; continue</button>' +
@@ -328,8 +330,11 @@
         toast("Sign-in link sent to " + email + ".");
         modal.querySelector('input[name="code"]').focus();
       }).catch(function () {
-        // Backend unreachable — never hard-fail; fall back to a local account.
-        done(); setLocalAccount(name || email.split("@")[0], email, modalSource); finishAccount();
+        // Backend configured but sign-in email failed (e.g. rate limit).
+        // Do NOT silently create a local account — that bypasses lead
+        // capture. Tell them plainly so they can retry.
+        done();
+        formError(form, "We couldn't send your sign-in email just now. Wait a minute and try again — your download will be waiting.");
       });
     } else {
       done(); setLocalAccount(name || email.split("@")[0], email, modalSource); finishAccount();
@@ -339,7 +344,7 @@
     e.preventDefault();
     var form = e.target;
     var code = form.querySelector('input[name="code"]').value.trim();
-    if (!code) return formError(form, "Enter the code from your email.");
+    if (!code) return formError(form, "Click the sign-in link in your email, or enter the code if your email shows one.");
     formError(form, "");
     sb.auth.verifyOtp({ email: pendingEmail, token: code, type: "email" }).then(function (res) {
       if (res && res.error) throw res.error;
@@ -548,7 +553,7 @@
 
   /* ---------- init ---------- */
   function init() {
-    if (!user && localAccount()) user = localAccount();
+    if (!user && !supabaseConfigured && localAccount()) user = localAccount();
     renderAccountBars(); renderSummaries(); wireDownloads(); wireCourse();
     initSupabase().then(function () {
       emit(); maybePendingBanner(); readyResolve({ user: user, mode: mode });

@@ -2,21 +2,17 @@
 //
 // Load order: this file BEFORE any script that creates the Supabase client.
 //
-// Empty values = LOCAL MODE: the site runs
-// fully static — trainings readable, progress/worksheets kept in the
-// browser only, download gate falls back to whatever the frontend does
-// without a backend. Nothing hard-fails because the backend is absent.
+// Wired Dec 13, 2026 to the dedicated training Supabase project
+// (james-reynolds-training, James's new account). Accounts, lead capture,
+// progress, and worksheets sync there. If these values are ever emptied,
+// the site falls back to LOCAL MODE: trainings readable, progress and
+// worksheets kept in the browser only, nothing hard-fails.
 //
-// After the Supabase project is provisioned (see supabase/README.md),
-// fill in the two values from Dashboard -> Settings -> API:
-//   supabaseUrl:     "https://<project-ref>.supabase.co"
-//   supabaseAnonKey: the anon / publishable key
-//
-// The anon key is PUBLIC by design — it is safe in this file and in the
-// public repo because Row Level Security decides what each user can
-// read/write (see supabase/migrations/0001_training_init.sql).
-// NEVER put the service_role key (or any secret) here: it bypasses RLS.
+// The publishable key is PUBLIC by design — it is safe in this file and
+// in the public repo because Row Level Security decides what each user
+// can read/write (see supabase/migrations/0001_training_init.sql).
+// NEVER put the service_role/secret key here: it bypasses RLS.
 window.TRAINING_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://ywmwupvmnuvnhcnkcbam.supabase.co",
+  supabaseAnonKey: "sb_publishable_tn1c8Il-xs9aXyAS0s26Nw_mIDbHkVm"
 };
