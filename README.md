@@ -7,14 +7,14 @@ Every training presents the same way: **set up a cluster once, and it runs on it
 strategy, playbook, and the cluster prompt, with parallel agents grading each other.
 
 ## Look & feel (every page, no exceptions)
-- Adyton Sacrarium pillar/arch hero (`assets/adyton-sacrarium.webp` — James's original
-  etched-frieze image from the viral marketing cluster training) as banner, with the gold
-  line "Part of the knowledge within the Adyton Sacrarium" above it.
-- Same image, darkened, as the whole-site background (`assets/adyton-sacrarium-bg.webp`)
-  under a dark red/black overlay so text stays readable.
+- Adyton Sacrarium pillar/arch frieze (`assets/adyton-sacrarium.webp` — James's original
+  etched-frieze image) as the full-screen background behind everything on every page
+  (cover, centered, fixed; scrolls on mobile), embedded as a data URI in
+  `assets/vault.css` under a dark overlay so text stays readable. Never an inline banner.
+- The gold line "Part of the knowledge within the Adyton Sacrarium" sits at the top.
 - Shared treatment lives in `assets/vault.css` (Renaissance Dark: #050505 / #F5F2EA /
   #B11226 / #B99A5B, Cormorant Garamond + Inter, J monogram). Training pages link it,
-  carry the vault banner + back-to-vault link at top, and the vault footer at bottom.
+  carry the vault line + back-to-vault link at top, and the vault footer at bottom.
 
 ## Trainings
 - `viral-marketing-cluster/` — Starting Your Own Viral Marketing Cluster (set it up once, it runs on its own; Gary Vee playbook + cluster master prompt)
@@ -22,8 +22,8 @@ strategy, playbook, and the cluster prompt, with parallel agents grading each ot
 
 ## Adding a training
 1. Create a folder `<slug>/` with a self-contained `index.html`.
-2. Link `../assets/vault.css`, add the vault banner (gold line + etched-pillars image +
-   back-to-vault link + set-up-once framing) and vault footer — copy from an existing training.
+2. Link `../assets/vault.css`, add the vault header (gold line +
+   back-to-vault link + set-up-once framing; the frieze background comes from vault.css) and vault footer — copy from an existing training.
 3. Present it as a cluster you set up once that runs on its own.
 4. Add an entry to `trainings.json` and a card in root `index.html`.
 5. Push to `main`; GitHub Pages publishes automatically.
